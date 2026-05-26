@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crónicas de Dos Reinos | Portal Oficial</title>
+  <style>
+    :root {
+      --bg: #060912;
+      --panel: rgba(13, 18, 34, 0.86);
+      --panel-strong: rgba(25, 31, 51, 0.92);
+      --ink: #eef4ff;
+      --muted: #aeb7c9;
+      --gold: #ffd166;
+      --ember: #f05a3c;
+      --royal: #1d62ff;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-gold: rgba(255, 209, 106, 0.35);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(6, 9, 18, 0.76), rgba(6, 9, 18, 0.95)),
+        url("assets/images/cronicas-hero.png") center 28%/cover fixed,
+        var(--bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 80%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--line-gold);
+      background:
+        linear-gradient(135deg, rgba(255, 209, 106, 0.22), rgba(240, 90, 60, 0.18)),
+        var(--panel);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .menu {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a, .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .menu a:hover, .btn:hover {
+      border-color: var(--line-gold);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: calc(100vh - 150px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+      align-items: center;
+      padding: 46px 0 18px;
+    }
+
+    .copy {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Impact, "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: clamp(3.4rem, 9vw, 7.8rem);
+      line-height: 0.96;
+      padding-top: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 8px 0 rgba(0,0,0,0.34);
+    }
+
+    .copy p {
+      max-width: 660px;
+      margin: 22px 0 0;
+      color: rgba(238,244,255,0.88);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn.primary {
+      color: #120b08;
+      border: 0;
+      background: linear-gradient(135deg, var(--ember), #ffbd62);
+      box-shadow: 0 18px 44px rgba(240, 90, 60, 0.32);
+    }
+
+    .btn.ghost {
+      background: rgba(13, 18, 34, 0.64);
+    }
+
+    .portal-panel {
+      padding: 18px;
+      background: linear-gradient(145deg, rgba(13,18,34,0.9), rgba(14,22,42,0.78));
+      border: 1px solid var(--line-gold);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .portal-card {
+      min-height: 150px;
+      padding: 18px;
+      display: grid;
+      align-content: end;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        linear-gradient(135deg, rgba(255,209,106,0.16), rgba(29,98,255,0.12)),
+        rgba(255,255,255,0.06);
+    }
+
+    .portal-card + .portal-card { margin-top: 12px; }
+
+    .portal-card strong {
+      font-family: Impact, "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 2rem;
+      text-transform: uppercase;
+    }
+
+    .portal-card span {
+      color: var(--muted);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .credits {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .nav, .menu { justify-content: flex-start; }
+      .nav { align-items: flex-start; flex-direction: column; }
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      h1 { font-size: clamp(3rem, 16vw, 5.2rem); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <a class="brand" href="index.html" aria-label="Crónicas de Dos Reinos">
+        <span class="brand-mark">II</span>
+        <span>Crónicas de Dos Reinos</span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="game/index.html">Jugar</a>
+        <a href="downloads/index.html">Descargas</a>
+        <a href="players/index.html">Jugadores</a>
+        <a href="#creditos">Créditos</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="copy">
+        <p class="eyebrow">Portal oficial de campaña</p>
+        <h1>Crónicas: Batalla de Dos Reinos</h1>
+        <p>El punto de entrada oficial para jugar, organizar materiales, registrar jugadores y mantener viva la historia de cada reino.</p>
+        <div class="actions">
+          <a class="btn primary" href="game/index.html">Entrar al juego</a>
+          <a class="btn ghost" href="downloads/index.html">Ver materiales</a>
+        </div>
+      </section>
+
+      <aside class="portal-panel" aria-label="Secciones del portal">
+        <a class="portal-card" href="game/index.html">
+          <strong>Jugar</strong>
+          <span>Abre la plataforma actual sin alterar su lógica ni registros.</span>
+        </a>
+        <a class="portal-card" href="downloads/index.html">
+          <strong>Las Crónicas</strong>
+          <span>Espacio para PDFs, guías, hojas y materiales oficiales de campaña.</span>
+        </a>
+        <a class="portal-card" href="players/index.html">
+          <strong>Jugadores</strong>
+          <span>Base para el futuro sistema oficial de perfiles y participantes.</span>
+        </a>
+      </aside>
+    </main>
+
+    <section id="creditos" class="credits">
+      <strong>Créditos:</strong> Crónicas de Dos Reinos. Plataforma oficial para campaña, liderazgo, puntos, territorios y memoria de juego. Diseñado por Bladimir Alvarado.
+    </section>
+  </div>
+</body>
+</html>
